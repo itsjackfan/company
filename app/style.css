@@ -1,0 +1,78 @@
+*{box-sizing:border-box}
+:root{--red:#b33321;--line:#25251c33;--serif:var(--display),'Songti SC',serif}
+body{margin:0;background:#f7f5ed;color:#202423;font:15px var(--sans),sans-serif}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.055;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='1' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+html{scrollbar-gutter:stable}
+.site{overflow:clip;min-height:100svh;display:flex;flex-direction:column}
+main{flex:1;position:relative}
+header,footer{flex:none}
+a,summary,button{transition:color .18s ease}
+@media(prefers-reduced-motion:no-preference){
+ main{animation:soften .28s ease-out}
+ @keyframes soften{from{opacity:.45}to{opacity:1}}
+}
+header,nav,label,.brand,footer,button,summary{display:flex;align-items:center}
+header,footer{justify-content:space-between;margin:auto;width:87%;height:100px}
+a,button{color:inherit;text-decoration:none}
+.brand{font:500 24px var(--serif);letter-spacing:-1px;gap:12px}
+b{background:var(--red);color:white;font:16px/1 'Songti SC',serif;width:31px;height:41px;writing-mode:vertical-rl;display:grid;place-items:center;border-radius:3px;box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3px #fff9}
+nav{gap:38px}
+nav a{position:relative}
+[aria-current]:after{content:'';position:absolute;height:2px;bottom:-8px;left:0;right:0;background:var(--red)}
+label{position:relative;border-left:1px solid var(--line);padding-left:30px;gap:8px}
+select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+label:focus-within{outline:1px solid}
+.home{display:flex;align-items:center;padding:50px 0 64px 9%}
+section{width:38vw;z-index:1}
+h1,h2,h3{font:400 6.2vw/1.1 var(--serif);letter-spacing:-.055em;margin:0;white-space:nowrap}
+em,small,strong,a:hover,summary:hover,button:hover{color:var(--red);font-style:normal}
+p,article{font-size:clamp(16px,1.3vw,21px);line-height:1.7;color:#545650;max-width:26em;margin:24px 0 44px}
+details{border-top:1px solid var(--line);max-width:500px}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font:clamp(20px,1.86vw,32px) var(--serif);padding:18px 0}
+summary::-webkit-details-marker{display:none}
+small{font:14px monospace;width:46px}
+summary span{margin-left:auto;font-size:16px;letter-spacing:.15em;color:#717269}
+i{position:relative;width:14px;height:1px;background:currentColor;margin:0 5px 0 25px}
+details:not([open]) i:after{content:'';position:absolute;inset:0;background:inherit;transform:rotate(90deg)}
+article{margin:0 0 22px 46px;font-size:16px}
+.scene{position:absolute;right:0;inset-block:0;width:53%}
+canvas{mask-image:linear-gradient(black 91%,transparent);width:100%;height:100%;position:absolute}
+footer{border-top:1px solid var(--line)}
+footer{font:14px var(--sans),sans-serif;color:#565951}
+button{cursor:pointer;background:none;border:none;gap:10px;padding:10px 0}
+.about{margin:0 6.5%;padding:7vw 2.5vw;display:grid;grid-template-columns:2fr 1fr 1fr;gap:4vw}
+h2{font-size:clamp(40px,4vw,68px)}
+figure{margin:0}
+figure svg{width:100%;background:#eae8de;color:#cdccc1}
+h3{font-size:24px;margin:16px 0 6px;letter-spacing:-.02em}
+figcaption{color:#585951;line-height:1.6}
+@media(max-width:800px){
+header,footer{height:80px;width:90%}
+nav{gap:16px;font-size:14px}
+label{padding-left:12px}
+.home{flex-direction:column;justify-content:space-between;padding:54px 0 0}
+section{width:86%;margin:auto;max-width:500px}
+h1{font-size:min(13.5vw,76px)}
+p{margin:18px 0 30px}
+.scene{width:100%;aspect-ratio:10/9;position:relative}
+.about{grid-template-columns:1fr 1fr;padding:50px 0}
+.about div{grid-column:span 2}
+h3{font-size:20px}
+figcaption,footer{font-size:12px}
+}
+@media(max-width:550px){
+.brand{font-size:18px;gap:6px}
+nav{gap:12px}
+label{font-size:0;gap:0}
+label svg{width:22px}
+summary span{font-size:13px}
+i{margin-left:12px}
+small{width:32px}
+}
+.about{align-items:start;align-content:center}
+.about h1{font-size:clamp(36px,3.9vw,74px)}
+@media(max-width:430px){.brand{font-size:0;gap:0}nav{gap:18px}}
+@media(prefers-reduced-motion:reduce){
+ a,summary,button{transition:none}
+}

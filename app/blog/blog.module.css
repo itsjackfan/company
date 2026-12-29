@@ -1,0 +1,23 @@
+.journal{display:block;min-height:0;padding:5vw 9% 7vw}
+.journal h1{font-size:clamp(36px,3.9vw,74px);white-space:normal;text-wrap:balance}
+.journal p{max-width:38em}
+.journal button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+html:has(.journal dialog[open]){overflow:hidden}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}
+.entry{display:block;text-align:left;padding:0;width:100%}
+.cover{display:block;width:100%;margin-bottom:22px}
+.entry span{width:auto;border:0;border-radius:0}
+.entry span,.journal dialog h2{display:block;font:400 clamp(23px,2vw,34px)/1.25 var(--serif);letter-spacing:-.035em;margin-top:10px;white-space:normal}
+.gallery strong{font:500 14px var(--sans)}
+.journal dialog{background:#f7f5ed;color:inherit;border:0;width:min(90%,560px);padding:clamp(28px,5vw,60px)}
+.journal dialog::backdrop{background:#17202270}
+.journal dialog form{position:absolute;top:6px;right:6px}
+.journal dialog button{font-size:28px;width:44px;height:44px;justify-content:center;padding:0}
+.journal dialog p{margin-bottom:0}
+.journal dialog p+strong{display:block;margin-top:24px}
+@media(max-width:800px){
+ .journal{padding:42px 7%}
+ .journal h1{font-size:clamp(28px,9vw,42px)}
+ .gallery{grid-template-columns:1fr;gap:40px}
+ .cover{margin-bottom:14px}
+}
